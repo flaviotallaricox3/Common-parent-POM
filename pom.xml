@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>it.allitude.mulesoft</groupId>
+    <artifactId>mule-parent-pom</artifactId>
+    <version>1.2.1</version>
+    <packaging>pom</packaging>
+    <name>Mule Parent Pom</name>
+    <profiles>
+		<profile>
+			<id>sviluppo</id>
+			<properties>
+				<rtf-env>sviluppo</rtf-env>
+				<rtf-base-url>https://mulesoft.sviluppo.servizi.allitude.it</rtf-base-url>
+				<rtf-connected-app-client-id>${env.rtf-connected-app-client-id-sviluppo}</rtf-connected-app-client-id>
+				<rtf-connected-app-secret>${env.rtf-connected-app-secret-sviluppo}</rtf-connected-app-secret>
+				<rtf-app-secure-key>${env.rtf-app-secure-key-sviluppo}</rtf-app-secure-key>
+				<rtf-target>${env.rtf-target-sviluppo}</rtf-target>
+				<rtf-app-api-manager-cliend-id>${env.rtf-api-client-id-sviluppo}</rtf-app-api-manager-cliend-id>
+				<rtf-app-api-manager-secret>${env.rtf-api-secret-sviluppo}</rtf-app-api-manager-secret>
+			</properties>
+		</profile>
+		<profile>
+			<id>integrazione</id>
+			<properties>
+				<rtf-env>integrazione</rtf-env>
+				<rtf-base-url>https://mulesoft.integrazione.servizi.allitude.it</rtf-base-url>
+				<rtf-connected-app-client-id>${env.rtf-connected-app-client-id-integrazione}</rtf-connected-app-client-id>
+				<rtf-connected-app-secret>${env.rtf-connected-app-secret-integrazione}</rtf-connected-app-secret>
+				<rtf-app-secure-key>${env.rtf-app-secure-key-integrazione}</rtf-app-secure-key>
+				<rtf-target>${env.rtf-target-integrazione}</rtf-target>
+				<rtf-app-api-manager-cliend-id>${env.rtf-api-client-id-integrazione}</rtf-app-api-manager-cliend-id>
+				<rtf-app-api-manager-secret>${env.rtf-api-secret-integrazione}</rtf-app-api-manager-secret>
+			</properties>
+		</profile>
+		<profile>
+			<id>collaudo</id>
+			<properties>
+				<rtf-env>collaudo</rtf-env>
+				<rtf-base-url>https://mulesoft.collaudo.servizi.allitude.it</rtf-base-url>
+				<rtf-connected-app-client-id>${env.rtf-connected-app-client-id-collaudo}</rtf-connected-app-client-id>
+				<rtf-connected-app-secret>${env.rtf-connected-app-secret-collaudo}</rtf-connected-app-secret>
+				<rtf-app-secure-key>${env.rtf-app-secure-key-collaudo}</rtf-app-secure-key>
+				<rtf-target>${env.rtf-target-collaudo}</rtf-target>
+				<rtf-app-api-manager-cliend-id>${env.rtf-api-client-id-collaudo}</rtf-app-api-manager-cliend-id>
+				<rtf-app-api-manager-secret>${env.rtf-api-secret-collaudo}</rtf-app-api-manager-secret>
+			</properties>
+
+		</profile>
+		<profile>
+			<id>produzione</id>
+			<properties>
+				<rtf-env>produzione</rtf-env>
+				<rtf-base-url>https://mulesoft.servizi.allitude.it</rtf-base-url>
+				<rtf-connected-app-client-id>${env.rtf-connected-app-client-id-produzione}</rtf-connected-app-client-id>
+				<rtf-connected-app-secret>${env.rtf-connected-app-secret-produzione}</rtf-connected-app-secret>
+				<rtf-app-secure-key>${env.rtf-app-secure-key-produzione}</rtf-app-secure-key>
+				<rtf-target>${env.rtf-target-produzione}</rtf-target>
+				<rtf-app-api-manager-cliend-id>${env.rtf-api-client-id-produzione}</rtf-app-api-manager-cliend-id>
+				<rtf-app-api-manager-secret>${env.rtf-api-secret-produzione}</rtf-app-api-manager-secret>
+			</properties>
+		</profile>
+	</profiles>
+    <properties>
+        <type>custom</type>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <nexus.base_uri_maven_final>https://nexus.servizi.allitude.it/repository/it.allitude.mulesoft/</nexus.base_uri_maven_final>
+        <nexus.base_uri_maven_snapshots>https://nexus.servizi.allitude.it/repository/it.allitude.mulesoft-snapshots/</nexus.base_uri_maven_snapshots>
+        <resource.plugin.version>3.3.1</resource.plugin.version>  
+        <app.runtime>4.6.16</app.runtime>
+        <app.javaVersion>17</app.javaVersion>
+        
+        <!--Oracle JDBC-->
+        <oracle-database.groupId>com.oracle.database.jdbc</oracle-database.groupId>
+        <oracle-database.artifactId>ojdbc11</oracle-database.artifactId>
+        <oracle-database.version>21.9.0.0</oracle-database.version>
+
+        <!--Maven compiler-->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+
+        <app.releaseChannel>LTS</app.releaseChannel>
+        <mule.maven.plugin.version>4.1.1</mule.maven.plugin.version>
+        <apikit.version>1.10.4</apikit.version>
+        <http.connector.version>1.9.2</http.connector.version>
+        <mule-validation-module.version>2.0.6</mule-validation-module.version>
+        <mule-sockets-connector.version>1.2.4</mule-sockets-connector.version>
+        <mule-java-module.version>1.2.13</mule-java-module.version>
+        <munit.version>3.4.0</munit.version>
+        <dw-assertions.version>1.4.0-rc1</dw-assertions.version>
+        <maven.release.plugin.version>3.0.1</maven.release.plugin.version>
+        <exchange-mule-maven-plugin.version>0.0.23</exchange-mule-maven-plugin.version>
+        <maven.dependency.plugin.version>3.5.0</maven.dependency.plugin.version>
+        <maven.compiler.plugin.version>3.11.0</maven.compiler.plugin.version>
+        <maven.site.plugin.version>4.0.0-M13</maven.site.plugin.version>
+        <maven.install.plugin.version>3.1.1</maven.install.plugin.version>
+        <maven.deploy.plugin.version>3.1.1</maven.deploy.plugin.version>
+        <anypoint-mq-connector-version>4.0.6</anypoint-mq-connector-version>
+        <mule-tracing-module.version>1.1.0</mule-tracing-module.version>
+        <mule-scripting-module.version>2.1.0</mule-scripting-module.version>
+        <mule-secure-properties.version>1.2.7</mule-secure-properties.version>
+        <mule-wsc-connector.version>1.8.7</mule-wsc-connector.version>
+        <health-check-app.version>1.0.0</health-check-app.version>
+        <common-error-handling.version>1.0.1</common-error-handling.version>
+        <dw-library-error-mapper.version>1.0.0</dw-library-error-mapper.version>
+        <dw-library-log-mapper.version>1.0.0</dw-library-log-mapper.version>
+        <data.weave.version>2.7.0-20240319</data.weave.version>
+        <data.weave.testing.framework.version>1.4.0-rc1</data.weave.testing.framework.version>
+        <data.weave.maven.plugin.version>0.3.4</data.weave.maven.plugin.version>
+        <application.type>mule-application</application.type>
+        <mule.allitude.properties.extension.version>1.0.5</mule.allitude.properties.extension.version>
+        <!-- Runtime Fabric properties -->
+
+        <!--Il valore viene iniettato dal profilo-->
+        <rtf-connected-app-client-id></rtf-connected-app-client-id>
+        <rtf-connected-app-secret></rtf-connected-app-secret>
+        <rtf-app-secure-key></rtf-app-secure-key>
+        <rtf-target></rtf-target>
+        <rtf-app-api-manager-cliend-id></rtf-app-api-manager-cliend-id>
+        <rtf-app-api-manager-secret></rtf-app-api-manager-secret>
+
+        <rtf-app-api-manager-base-uri>https://eu1.anypoint.mulesoft.com/</rtf-app-api-manager-base-uri>
+        <rtf-app-api-analytics_base_uri>https://analytics-ingest.eu1.anypoint.mulesoft.com</rtf-app-api-analytics_base_uri>
+
+        <rtf-mule-runtime-version>4.6.15:4-java17</rtf-mule-runtime-version>
+        <rtf-replicas>1</rtf-replicas>
+        <rtf-cpu-reserved>70m</rtf-cpu-reserved><!--0.02-->
+        <rtf-cpu-limit>100m</rtf-cpu-limit>
+        <rtf-memory-reserved>1024Mi</rtf-memory-reserved>
+        <rtf-memory-limit>2048Mi</rtf-memory-limit>
+        <rtf-ingress-base-url>${rtf-base-url}</rtf-ingress-base-url>
+        <rtf-update-strategy>rolling</rtf-update-strategy> <!-- recreate -->
+        <rtf-app-name>rtf-test</rtf-app-name>
+        <anypoint-env>${rtf-env}</anypoint-env>
+        <allitude.groupId>1b267650-267e-49e4-9b6f-c428990c154a</allitude.groupId>
+        
+        <!-- Visualiser properties -->
+        <api.layer.xapi>Experience</api.layer.xapi>
+        <api.layer.papi>Process</api.layer.papi>
+        <api.layer.sapi>System</api.layer.sapi>
+        <api.layer.none>None</api.layer.none>
+        <!--  ************************* -->
+    </properties>
+    <build>
+		<plugins>
+			<plugin>
+				<groupId>org.mule.tools.maven</groupId>
+				<artifactId>exchange-mule-maven-plugin</artifactId>
+				<version>${exchange-mule-maven-plugin.version}</version>
+				<executions>
+					<execution>
+						<id>validate</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>exchange-pre-deploy</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>deploy</id>
+						<phase>deploy</phase>
+						<goals>
+							<goal>exchange-deploy</goal>
+						</goals>
+					</execution>
+				</executions>
+				<inherited>false</inherited>
+			</plugin>
+			<plugin>
+				<groupId>org.mule.tools.maven</groupId>
+				<artifactId>mule-maven-plugin</artifactId>
+				<version>4.3.0</version>
+				<!-- aggiunto -->
+				<extensions>true</extensions>
+				<!-- aggiunto -->
+				<configuration>
+					<runtimeFabricDeployment>
+						<uri>https://eu1.anypoint.mulesoft.com</uri>
+						<!-- 
+						https://docs.mulesoft.com/release-notes/runtime-fabric/runtime-fabric-runtimes-release-notes#runtime-fabric-release-monthly-cadence -->
+						<muleVersion>${rtf-mule-runtime-version}</muleVersion>
+						<!-- 
+						Anypoint Connected
+						App with these scopes:
+						- Exchange Contributor
+						- Exchange Viewer
+						- View Environment 
+						- Create Applications
+						- Delete Applications 
+						- Manage Runtime Fabrics
+						- Manage Settings
+						- Read Applications
+						--> 
+						<connectedAppClientId>${rtf-connected-app-client-id}</connectedAppClientId>
+						<connectedAppClientSecret>${rtf-connected-app-secret}</connectedAppClientSecret>
+						<connectedAppGrantType>client_credentials</connectedAppGrantType>
+				
+						<!-- Target business group for the deployment -->
+						<businessGroupId>${allitude.groupId}</businessGroupId>
+						<applicationName>${rtf-app-name}</applicationName>
+						<!-- This is the RTF target -->
+						<target>${rtf-target}</target>
+						<!-- This is the environment in
+						Anypoint Control Plane -->
+						<environment>${anypoint-env}</environment>
+						<!-- Maven
+						Plugin will not wait for the end of the deployment on RTF but will act as call
+						 and forget -->
+						<skipDeploymentVerification>true</skipDeploymentVerification>
+						<provider>MC</provider>
+						<replicas>${rtf-replicas}</replicas>
+						<properties>
+							<!--<mule.secure.key>${rtf-app-secure-key}</mule.secure.key>-->
+							<mule.env>${anypoint-env}</mule.env>
+							<allitude.groupId>${allitude.groupId}</allitude.groupId>
+							<anypoint.platform.base_uri>${rtf-app-api-manager-base-uri}</anypoint.platform.base_uri>
+							<anypoint.platform.analytics_base_uri>${rtf-app-api-analytics_base_uri}</anypoint.platform.analytics_base_uri>
+						</properties>
+                        <secureProperties>
+							<mule.secure.key>${rtf-app-secure-key}</mule.secure.key>
+							<anypoint.platform.client_id>${rtf-app-api-manager-cliend-id}</anypoint.platform.client_id>
+							<anypoint.platform.client_secret>${rtf-app-api-manager-secret}</anypoint.platform.client_secret>
+						</secureProperties>
+						<deploymentSettings>
+							<disableAmLogForwarding>true</disableAmLogForwarding>
+							<generateDefaultPublicUrl>false</generateDefaultPublicUrl>
+							<enforceDeployingReplicasAcrossNodes>false</enforceDeployingReplicasAcrossNodes>
+							<updateStrategy>${rtf-update-strategy}</updateStrategy>
+							<clustered>false</clustered>
+							<forwardSslSession>false</forwardSslSession>
+							<lastMileSecurity>false</lastMileSecurity>
+							<resources>
+								<cpu>
+									<reserved>${rtf-cpu-reserved}</reserved>
+									<limit>${rtf-cpu-limit}</limit>
+								</cpu>
+								<memory>
+									<reserved>${rtf-memory-reserved}</reserved>
+									<limit>${rtf-memory-limit}</limit>
+								</memory>
+							</resources>
+							<http>
+								<inbound>
+									<publicUrl>${rtf-ingress-base-url}/${rtf-app-name}</publicUrl>
+								</inbound>
+							</http>
+						</deploymentSettings>
+					</runtimeFabricDeployment>
+				</configuration>
+			</plugin>
+        </plugins>
+        <resources>
+              <resource>
+                <directory>src/main/dw</directory>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+                <excludes>
+                    <exclude>**/*.p12</exclude>
+                    <exclude>**/*.jks</exclude>
+                </excludes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <includes>
+                    <include>**/*.p12</include>
+                    <include>**/*.jks</include>
+                </includes>
+            </resource>
+        </resources>
+        <testResources>
+            <testResource>
+                <directory>src/test/dw</directory>
+            </testResource>
+            <testResource>
+                <directory>src/test/resources</directory>
+                <filtering>true</filtering>
+            </testResource>
+        </testResources>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <configuration>
+                        <nonFilteredFileExtensions>
+                            <nonFilteredFileExtension>p12</nonFilteredFileExtension>
+                            <nonFilteredFileExtension>crt</nonFilteredFileExtension>
+                            <nonFilteredFileExtension>pem</nonFilteredFileExtension>
+                            <nonFilteredFileExtension>jks</nonFilteredFileExtension>
+                            <nonFilteredFileExtension>pfx</nonFilteredFileExtension>
+                        </nonFilteredFileExtensions>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>copy-resource-on-meta-inf</id>
+                            <phase>generate-sources</phase>
+                            <goals>
+                                <goal>copy-resources</goal>
+                            </goals>
+                            <configuration>
+                                <outputDirectory>${basedir}/target/META-INF/mule-src/${project.artifactId}/src/main/resources/keys/</outputDirectory>
+                                <resources>
+                                    <resource>
+                                        <directory>${application.keystoreDir}</directory>
+                                        <includes>
+                                            <include>**/*.jks</include>
+                                            <include>**/*.p12</include>
+                                            <include>**/*.pfx</include>
+                                        </includes>
+                                    </resource>
+                                </resources>
+                            </configuration>
+                        </execution>
+                        <execution>
+                            <id>copy-resource-on-classes</id>
+                            <phase>generate-sources</phase>
+                            <goals>
+                                <goal>copy-resources</goal>
+                            </goals>
+                            <configuration>
+                                <outputDirectory>${basedir}/target/classes/keys/</outputDirectory>
+                                <resources>
+                                    <resource>
+                                        <directory>${application.keystoreDir}</directory>
+                                        <includes>
+                                            <include>**/*.jks</include>
+                                            <include>**/*.p12</include>
+                                            <include>**/*.pfx</include>
+                                        </includes>
+                                    </resource>
+                                </resources>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+
+                <!-- MUnit -->
+                <plugin>
+                    <groupId>com.mulesoft.munit.tools</groupId>
+                    <artifactId>munit-maven-plugin</artifactId>
+                    <version>${munit.version}</version>
+                    <executions>
+                        <execution>
+                            <id>test</id>
+                            <phase>test</phase>
+                            <goals>
+                                <goal>test</goal>
+                                <goal>coverage-report</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                    <configuration>
+                        <runtimeVersion>${app.runtime}</runtimeVersion>
+                        <runtimeProduct>MULE_EE</runtimeProduct>
+                        <environmentVariables>
+                            <!-- this implies that all tests run in the same Maven build must use the same encrypt.key -->
+                            <mule.secure.key>${test.key}</mule.secure.key>
+                            <mule.env>local</mule.env>
+                            <allitude.groupId>1b267650-267e-49e4-9b6f-c428990c154a</allitude.groupId>
+                          </environmentVariables>
+                        <coverage>
+                            <runCoverage>true</runCoverage>
+                            <failBuild>true</failBuild>
+                            <requiredApplicationCoverage>75</requiredApplicationCoverage>
+                            <requiredResourceCoverage>50</requiredResourceCoverage>
+                            <requiredFlowCoverage>50</requiredFlowCoverage>
+                            <formats>
+                                <format>console</format>
+                                <format>html</format>
+                                <format>json</format>
+                            </formats>
+                        </coverage>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-release-plugin</artifactId>
+                    <version>${maven.release.plugin.version}</version>
+                    <configuration>
+                        <tagNameFormat>rc@{project.version}</tagNameFormat>
+                    </configuration>
+                </plugin>
+             <plugin>
+                <groupId>org.mule.weave</groupId>
+                <artifactId>data-weave-maven-plugin</artifactId>
+                <version>${data.weave.maven.plugin.version}</version>
+                <extensions>true</extensions>
+            </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <!-- Non-essential dependencies for all applications -->
+    <dependencyManagement>
+        <!-- When one of these dependencies is specified in a project's POM, the version musn't be
+        specified there; it will be taken from here. -->
+        <dependencies>
+            <dependency>
+                <groupId>it.allitude.mulesoft.custom</groupId>
+                <artifactId>mule-allitude-properties-extension</artifactId>
+                <version>${mule.allitude.properties.extension.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.connectors</groupId>
+                <artifactId>mule-http-connector</artifactId>
+                <version>${http.connector.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.modules</groupId>
+                <artifactId>mule-apikit-module</artifactId>
+                <version>${apikit.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.modules</groupId>
+                <artifactId>mule-validation-module</artifactId>
+                <version>${mule-validation-module.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.connectors</groupId>
+                <artifactId>mule-sockets-connector</artifactId>
+                <version>${mule-sockets-connector.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.module</groupId>
+                <artifactId>mule-java-module</artifactId>
+                <version>${mule-java-module.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>com.mulesoft.connectors</groupId>
+                <artifactId>anypoint-mq-connector</artifactId>
+                <version>${anypoint-mq-connector-version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.modules</groupId>
+                <artifactId>mule-tracing-module</artifactId>
+                <version>${mule-tracing-module.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.modules</groupId>
+                <artifactId>mule-scripting-module</artifactId>
+                <version>${mule-scripting-module.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>com.mulesoft.modules</groupId>
+                <artifactId>mule-secure-configuration-property-module</artifactId>
+                <version>${mule-secure-properties.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>it.allitude.mulesoft</groupId>
+                <artifactId>common-error-handling</artifactId>
+                <version>${common-error-handling.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.connectors</groupId>
+                <artifactId>mule-wsc-connector</artifactId>
+                <version>${mule-wsc-connector.version}</version>
+                <classifier>mule-plugin</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.weave</groupId>
+                <artifactId>runtime</artifactId>
+                <version>${data.weave.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.weave</groupId>
+                <artifactId>core-modules</artifactId>
+                <version>${data.weave.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.weave</groupId>
+                <artifactId>java-module</artifactId>
+                <version>${data.weave.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.weave</groupId>
+                <artifactId>yaml-module</artifactId>
+                <version>${data.weave.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.mule.weave</groupId>
+                <artifactId>ndjson-module</artifactId>
+                <version>${data.weave.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+				<groupId>org.mule.weave</groupId>
+				<artifactId>data-weave-testing-framework</artifactId>
+				<version>${data.weave.testing.framework.version}</version>
+				<scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>${oracle-database.groupId}</groupId>
+                <artifactId>${oracle-database.artifactId}</artifactId>
+                <version>${oracle-database.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- Essential dependencies for all applications -->
+    <dependencies>
+        <!-- Maven dependencies -->
+        <dependency>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-site-plugin</artifactId>
+            <version>${maven.site.plugin.version}</version>
+            <type>maven-plugin</type>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-install-plugin</artifactId>
+            <version>${maven.install.plugin.version}</version>
+            <type>maven-plugin</type>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-deploy-plugin</artifactId>
+            <version>${maven.deploy.plugin.version}</version>
+            <type>maven-plugin</type>
+        </dependency>
+
+        <!-- MUnit Dependencies -->
+        <dependency>
+            <groupId>com.mulesoft.munit</groupId>
+            <artifactId>munit-runner</artifactId>
+            <version>${munit.version}</version>
+            <classifier>mule-plugin</classifier>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.mulesoft.munit</groupId>
+            <artifactId>munit-tools</artifactId>
+            <version>${munit.version}</version>
+            <classifier>mule-plugin</classifier>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mule.weave</groupId>
+            <artifactId>assertions</artifactId>
+            <version>${dw-assertions.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+	<distributionManagement>
+		<repository>
+			<id>allitude-nexus</id>
+			<name>Allitude Nexus</name>
+			<url>${nexus.base_uri_maven_final}</url>
+			<layout>default</layout>
+		</repository>
+		<snapshotRepository>
+			<id>allitude-nexus</id>
+			<name>Allitude Nexus</name>
+			<url>${nexus.base_uri_maven_snapshots}</url>
+			<layout>default</layout>
+		</snapshotRepository>
+	</distributionManagement>
+</project>
